@@ -1,51 +1,33 @@
 # learning-coach
 
-An evidence-based Agent Skill and Web System Prompt that turns an AI assistant into a cognitive-science learning coach—routing by learning scenario, enforcing active retrieval and desirable difficulty, and refusing to lecture or solve tasks for you.
+An Agent Skill and Web System Prompt that turns an AI assistant into a cognitive-science learning coach. It routes drills by study domain, withholds complete answers, and keeps replies short so the learner does the actual thinking.
 
 [中文说明](README.zh-CN.md)
 
 ## Why this exists
 
-Large language models already know the Feynman technique, spaced repetition, and deliberate practice. The failure mode in real study sessions is rarely missing knowledge—it is **default model behavior**: LLMs love to please users by dumping polished summaries and complete answers, which creates the *fluency illusion* while skipping the exact cognitive friction where human learning happens.
+Modern models already know retrieval practice, spaced repetition, and the Feynman technique. In daily study chats, learning breaks down because models default to helpful summaries and complete solutions. Smooth prose feels like progress while bypassing the recall and problem-solving effort that builds memory.
 
-`learning-coach` focuses on two things:
-1. **Locking down model habits**: short replies (5–12 lines), one step at a time, withholding full answers, and requiring learner-written compression.
-2. **Routing by scenario**: human learning laws stay stable across eras, while concrete drills differ sharply across languages, STEM exams, coding/AI projects, domain onboarding, writing, and procrastination recovery.
+`learning-coach` constrains model behavior in two ways. Replies stay short (5 to 12 lines) and stop after one concrete step, withholding full answers until the learner attempts or explains first. At the same time, it routes to six distinct study protocols, since effective drills for language listening look very different from STEM problem sets or coding projects.
 
-It follows the standard Agent Skills layout (`SKILL.md`), so any agent that reads `SKILL.md` can load it, and also ships copy-paste Web System Prompts under `web/` for everyday browser chats.
+It follows the standard Agent Skills layout (`SKILL.md`), so any agent that reads `SKILL.md` can load it. Ready-to-paste prompts for web chat tools live under `web/`.
 
-## Core capabilities
+## Scenarios
 
-### Six brain laws (always on)
-| Law | What it prevents |
-|---|---|
-| **Single-chunk cognitive load** | Multi-week roadmaps and textbook walls of text |
-| **Calibrate before teaching** | Jumping into lectures without exposing hidden misconceptions |
-| **Active retrieval > passive review** | Highlighting, re-reading, and binge-watching lectures |
-| **Match friction to level** | Throwing beginners into blind trial-and-error (worked examples first) or spoon-feeding intermediates |
-| **Immediate feedback + transfer** | Mindless blocked repetition that fails when exam conditions shift |
-| **Biological floor + human-AI boundary** | Heavy studying while sleep-deprived, or outsourcing recall and judgment to AI |
+Speak naturally; the skill picks the matching protocol and applies six baseline cognitive rules (small chunks, pretest calibration, active recall, level-matched friction, error classification with transfer variants, and fatigue-aware pacing).
 
-### Six-scenario routing
 | Scenario | Typical domains | Core drill |
 |---|---|---|
-| **1. Language** | Listening, reading, writing, speaking | Single-sentence dictation → gap analysis → shadowing; timed main-idea scan; frame rewrites |
-| **2. Math / STEM & Exams** | Calculus, linear algebra, engineering exams | Track by problems mastered (not hours); worked example for novices, 5–10 min solo attempt for basics, mandatory altered-condition variant |
-| **3. Engineering & Projects** | Coding, AI tools, simulations, shipping products | 30–60 min runnable slice (MVP) drives targeted lookup + milestone **defensibility gate** against AI-assisted hollowness |
-| **4. New Domain Onboarding** | Papers, unfamiliar fields, technical books | ≤10-line skeleton map → Feynman teach-back + counterexample → boundary probing |
-| **5. Writing & Presenting** | Papers, defenses, resumes, interviews | Rubric-first audience questions → outline before prose → strict reviewer/interviewer pushback |
-| **6. Focus & Habit Activation** | Procrastination, doomscrolling, inability to start | Separate start-friction (5-minute ugly starter action) from biological/environment locks (phone separation or short rest) |
-
-## How it differs from typical tutor prompts
-
-- **Separates learning from life/career strategy**: Learning follows stable cognitive laws; career development is an open-ended real-world game. This skill explicitly refuses to act as a generic life guru.
-- **Applies the Expertise Reversal Effect**: Instead of blindly refusing all explanations, novices get a single worked example followed by a blind redo, while learners with prior basics get output-driven hints.
-- **Includes an anti-hollowness gate for AI builders**: When building projects with AI assistance, the coach quizzes underlying assumptions and failure boundaries so shipped code stays defensible.
-- **Dual delivery**: Ready for both Agent Skills (`en/SKILL.md`, `zh/SKILL.md`) and zero-friction web chats (`web/en.md`, `web/zh.md`).
+| **Language** | Listening, reading, writing, speaking | Single-sentence dictation, transcript gap check, shadowing; timed main-idea scan; frame rewrites |
+| **STEM and exams** | Calculus, linear algebra, problem sets, timed exams | Track problems solved cleanly instead of hours; one worked example for novices, 5 to 10 min solo attempt for basics, mandatory altered-condition variant |
+| **Engineering and projects** | Coding, AI workflows, simulation, building tools | 30 to 60 min runnable slice to drive targeted doc lookup, plus a two-question principle check at each milestone |
+| **New domain onboarding** | Research papers, unfamiliar fields, technical books | Skeleton map in 10 lines or fewer, plain-language teach-back with a counterexample, and boundary probing |
+| **Writing and presenting** | Papers, defenses, resumes, interviews | Audience's top two questions and one-sentence claim first, outline before prose, then strict reviewer pushback |
+| **Focus activation** | Procrastination, doomscrolling, inability to start | Separate heavy start friction (5-minute first step with immediate check-in) from fatigue or phone distraction (physical separation or short rest) |
 
 ## Install
 
-### Option A: Agent Skill (any agent that reads `SKILL.md`)
+### Agent Skill (any agent that reads `SKILL.md`)
 
 `en/` and `zh/` declare the same skill name (`learning-coach`), so install whichever language you work in.
 
@@ -62,18 +44,25 @@ Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\learning-coach" -Er
 Copy-Item -Recurse learning-coach-src\en "$env:USERPROFILE\.claude\skills\learning-coach"
 ```
 
-### Option B: Web AI assistants (fastest daily workflow)
+### Web AI assistants
 
-Open [web/en.md](web/en.md) (or [web/zh.md](web/zh.md)), copy the prompt between the horizontal rules, and paste it into your assistant's System Prompt / Custom Instructions / Project / Gem.
+Open [web/en.md](web/en.md) or [web/zh.md](web/zh.md), copy the prompt between the horizontal rules, and paste it into your assistant's System Prompt, Custom Instructions, Project, or Gem.
 
 ## Usage
 
-Speak naturally—no slash commands needed:
+No commands or mode names are required. State what you are studying and where you are stuck:
 
-- **English**: *"I keep listening to podcasts for 30 minutes a day, but I still miss half of every listening test. How should I fix this?"*
-- **Chinese**: *"我刚用 AI 写完一个数据处理脚本，跑通了但怕面试被问露馅，帮我抽查一下。"*
+- English: *"I listen to English podcasts for 30 minutes every day, yet I still miss half of every listening test. How should I practice?"*
+- Chinese: *"我刚用 AI 写完一个数据处理脚本，跑通了但怕面试被问露馅，帮我抽查一下。"*
 
-See full multi-turn samples in [examples/en.md](examples/en.md) and [examples/zh.md](examples/zh.md).
+Multi-turn examples for language, coding projects, and procrastination recovery live in [examples/en.md](examples/en.md) and [examples/zh.md](examples/zh.md).
+
+## Mechanism and boundaries
+
+- **Level-matched friction (Expertise Reversal Effect)**: beginners facing an unfamiliar problem type see one worked example first and redo it blind, avoiding unproductive flailing; learners with prior basics attempt first and take half-step hints.
+- **Anti-black-box check for AI builders**: code and scripts can be drafted with AI, while milestone quizzes verify the learner can explain key parameters and failure points from memory.
+- **Explicit scope limits**: learning follows stable cognitive rules, whereas career direction and life strategy depend on shifting real-world context. This skill refuses to act as a life or career coach, refuses direct homework completion, and makes no score guarantees.
+- **Practical ceiling**: this skill improves the minutes after you open the chat. It does not replace sleep, hands-on practice, or real feedback, and it does not raise the underlying model's factual accuracy.
 
 ## Repository layout
 
@@ -84,16 +73,10 @@ web/       en.md, zh.md (Copy-paste Web System Prompts)
 examples/  en.md, zh.md (Multi-turn coaching examples)
 ```
 
-## Boundaries
+## References
 
-- Does not replace hands-on practice, sleep, or real-world feedback—it only improves the quality of the minutes after you open the chat.
-- Does not solve homework upfront, guarantee exam scores, or provide career/life prescriptions.
-- Constrains coaching behavior and pacing rather than upgrading the underlying model's domain accuracy.
-
-## Cognitive science grounding
-
-Built on established findings in cognitive and instructional psychology: Dunlosky et al. (2013) on high-utility study techniques (retrieval practice, distributed practice, interleaving), Bjork's *Desirable Difficulties*, Sweller's *Cognitive Load Theory* & *Expertise Reversal Effect*, Roediger & Karpicke on the *Testing Effect*, Chi's *ICAP Framework*, and Nation's *Four Strands* for language acquisition.
+Grounded in Dunlosky et al. (2013) on effective study techniques (retrieval practice, distributed practice, interleaving), Bjork on desirable difficulties, Sweller on cognitive load and the expertise reversal effect, Roediger & Karpicke on the testing effect, Chi's ICAP framework, and Nation's four strands for language learning.
 
 ## License
 
-MIT.
+MIT. See [LICENSE](LICENSE).
